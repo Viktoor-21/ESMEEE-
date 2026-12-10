@@ -50,7 +50,7 @@ const reasons = [
   "Jag älskar din humor.",
   "Du vet exakt vad som behövs.",
   "Du kan alltid ändra dig från min bästa vän till min bästa kärlek.",
-  "Jag ser fram att göra allt med dig.",
+  "Jag ser fram emot att göra allt med dig.",
   "Ditt skratt är de bästa ljudet i världen.",
   "Jag älskar hur du alltid får mig att känna mig speciell.",
   "Du ba måste lära mig dansa nån gång 0.0",
