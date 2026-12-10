@@ -67,21 +67,33 @@ const reasons = [
 
 const newNoteBtn = document.getElementById("new-note-btn");
 const loveNoteEl = document.getElementById("love-note");
-let lastReasonIndex = -1;
+
+let reasonQueue = [];
+let lastReasonText = "";
+
+function buildShuffledQueue() {
+  const copy = [...reasons];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  // Undvik att samma anledning hamnar direkt efter varandra över ett varvbyte
+  if (copy.length > 1 && copy[copy.length - 1] === lastReasonText) {
+    [copy[copy.length - 1], copy[0]] = [copy[0], copy[copy.length - 1]];
+  }
+  return copy;
+}
 
 if (newNoteBtn && loveNoteEl && reasons.length > 0) {
   newNoteBtn.addEventListener("click", () => {
-    let randomIndex = Math.floor(Math.random() * reasons.length);
-    if (reasons.length > 1) {
-      while (randomIndex === lastReasonIndex) {
-        randomIndex = Math.floor(Math.random() * reasons.length);
-      }
+    if (reasonQueue.length === 0) {
+      reasonQueue = buildShuffledQueue();
     }
-    lastReasonIndex = randomIndex;
-    loveNoteEl.innerText = `"${reasons[randomIndex]}"`;
+    const nextReason = reasonQueue.pop();
+    lastReasonText = nextReason;
+    loveNoteEl.innerText = `"${nextReason}"`;
   });
 }
-
 // --- Flikar: Vykort & Bilder ---
 const tabButtons = document.querySelectorAll(".tab-btn");
 const tabPanels = document.querySelectorAll(".tab-panel");
