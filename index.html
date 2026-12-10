@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vår tid &amp; våra minnen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand">Du &amp; Jag</a>
+      <nav class="site-nav" aria-label="Huvudnavigation">
+        <a href="#timer-section">Tid</a>
+        <a href="#reasons-section">Anledningar</a>
+        <a href="#extras-section">Vykort &amp; Bilder</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <section id="timer-section" class="hero-card">
+      <p class="eyebrow">Tillsammans sedan start</p>
+      <h1>Vi har delat tid i</h1>
+
+      <div id="timer" class="timer-grid">
+        <div class="time-box"><span id="days">0</span><small>Dagar</small></div>
+        <div class="time-box"><span id="hours">0</span><small>Timmar</small></div>
+        <div class="time-box"><span id="minutes">0</span><small>Minuter</small></div>
+        <div class="time-box"><span id="seconds">0</span><small>Sekunder</small></div>
+      </div>
+
+      <div class="anniversary-bar">
+        <span class="anniversary-label">Nästa årsdag</span>
+        <p id="anniversary-countdown" class="anniversary-value">Räknar...</p>
+      </div>
+    </section>
+
+    <!-- Anledningar till varför jag älskar dig -->
+    <section id="reasons-section" class="panel">
+      <p class="eyebrow">Personligt</p>
+      <h2>Anledningar till varför jag älskar dig</h2>
+      <p id="love-note" class="quote-box">Klicka på knappen för en anledning...</p>
+      <button id="new-note-btn" class="btn btn-primary">Ny anledning</button>
+    </section>
+
+    <!-- Flikar: Vykort & Bilder -->
+    <section id="extras-section" class="panel">
+      <div class="tabs-header" role="tablist" aria-label="Vykort och bilder">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="postcards-tab">
+          Vykort
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="photos-tab">
+          Bilder
+        </button>
+      </div>
+
+      <!-- Flik 1: Vykort -->
+      <div id="postcards-tab" class="tab-panel active" role="tabpanel">
+        <p class="eyebrow">Öppna när du behöver</p>
+        <h3>Små vykort till dig</h3>
+        <p class="tab-intro">Klicka på ett vykort för att läsa vad jag vill säga just då.</p>
+
+        <div class="postcards-grid">
+          <button type="button" class="postcard-trigger" data-message="Du är så mycket starkare, smartare och skickligare än vad du tror. DU är en INDEPENDENT WOMAN! Ta ett djupt andetag och pusta ut, för jag står alltid bakom dig – Du klarar det här, jag tror på dig Esme. Du är fantastisk <3">
+            <span class="postcard-tag">Öppna när du tvivlar på dig själv</span>
+            <strong class="postcard-title">Open when you doubt yourself...</strong>
+            <span class="postcard-cta">Läs vykort</span>
+          </button>
+
+          <button type="button" class="postcard-trigger" data-message="Jag saknar dig också gurlllll – förmodligen lite mer än du tror hihi :) Du kan alltid ringa om du behöver något, eller bara vill höra min röst, för jag vill definitivt höra din röst....">
+            <span class="postcard-tag">När avståndet känns</span>
+            <strong class="postcard-title">When you miss me</strong>
+            <span class="postcard-cta">Läs vykort</span>
+          </button>
+
+          <button type="button" class="postcard-trigger" data-message="Det är okej att ha en tung eller dålig dag. Du behöver inte prestera eller styra upp någonting idag – Bryr mig alltid om dig och du ska veta att jag alltid är här för dig <3.">
+            <span class="postcard-tag">När dagen varit jobbig</span>
+            <strong class="postcard-title">When you're having a bad day</strong>
+            <span class="postcard-cta">Läs vykort</span>
+          </button>
+        </div>
+
+        <div id="postcard-reader" class="postcard-open-box" hidden>
+          <p id="postcard-open-label" class="eyebrow"></p>
+          <p id="postcard-open-text" class="postcard-body"></p>
+        </div>
+      </div>
+
+      <!-- Flik 2: Bilder (Överraskning) -->
+      <div id="photos-tab" class="tab-panel" role="tabpanel" hidden>
+        <p class="eyebrow">Fotoalbum</p>
+        <h3>Busiga bilder</h3>
+        <p class="tab-intro">
+          Några busiga bilder för att jag äe proffs ^~^ – klicka på ett kort för en överraskning!
+        </p>
+
+        <div class="photo-grid">
+          <figure class="photo-card surprise-photo" data-src="images/GlasögonEsme.jpeg" data-alt="Favoritbilden :)" data-caption="Favoritbilden :)">
+            <div class="photo-surprise-cover">
+              <span class="postcard-tag">Hemlig bild #1</span>
+              <strong class="postcard-title">Överraskning ✨</strong>
+              <span class="postcard-cta">Klicka för att visa</span>
+            </div>
+            <figcaption>Favoritbilden :)</figcaption>
+          </figure>
+
+          <figure class="photo-card surprise-photo" data-src="images/Gulliga Viktor.jpeg" data-alt="Viktors gulliga ansikte" data-caption="Vad höll jag på med..">
+            <div class="photo-surprise-cover">
+              <span class="postcard-tag">Hemlig bild #2</span>
+              <strong class="postcard-title">Överraskning ✨</strong>
+              <span class="postcard-cta">Klicka för att visa</span>
+            </div>
+            <figcaption>Vad höll jag på med..</figcaption>
+          </figure>
+
+          <figure class="photo-card surprise-photo" data-src="images/Lilla Esme.jpeg" data-alt="Mini Esme" data-caption="Fråga inte vart jag fick den ifrån..">
+            <div class="photo-surprise-cover">
+              <span class="postcard-tag">Hemlig bild #3</span>
+              <strong class="postcard-title">Överraskning ✨</strong>
+              <span class="postcard-cta">Klicka för att visa</span>
+            </div>
+            <figcaption>Fråga inte vart jag fick den ifrån..</figcaption>
+          </figure>
+
+          <figure class="photo-card surprise-photo" data-src="images/Berg Esme.jpeg" data-alt="Esme och Viktor" data-caption="Vi är så söta tillsammans hihi">
+            <div class="photo-surprise-cover">
+              <span class="postcard-tag">Hemlig bild #4</span>
+              <strong class="postcard-title">Överraskning ✨</strong>
+              <span class="postcard-cta">Klicka för att visa</span>
+            </div>
+            <figcaption>Vi är så söta tillsammans hihi</figcaption>
+          </figure>
+
+          <figure class="photo-card surprise-photo" data-src="images/Silly Esme.jpeg" data-alt="Bwahahaha" data-caption="Esme är så söt!!! wooow!">
+            <div class="photo-surprise-cover">
+              <span class="postcard-tag">Hemlig bild #5</span>
+              <strong class="postcard-title">Överraskning ✨</strong>
+              <span class="postcard-cta">Klicka för att visa</span>
+            </div>
+            <figcaption>Esme är så söt!!! wooow!</figcaption>
+          </figure>
+
+          <figure class="photo-card surprise-photo" data-src="images/Sminkad Esme.jpeg" data-alt="Sminkad Esme" data-caption="Gud så legendariska!">
+            <div class="photo-surprise-cover">
+              <span class="postcard-tag">Hemlig bild #6</span>
+              <strong class="postcard-title">Överraskning ✨</strong>
+              <span class="postcard-cta">Klicka för att visa</span>
+            </div>
+            <figcaption>Gud så legendariska!</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Byggt med omsorg – samt massa kärlek från Vicke Vire :P.</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox för förstorad bild -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Förstorad bild" hidden>
+    <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Stäng bild">&times;</button>
+    <figure class="lightbox-content">
+      <img id="lightbox-img" src="" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
