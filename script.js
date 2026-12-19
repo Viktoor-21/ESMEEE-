@@ -62,7 +62,10 @@ const reasons = [
   "Du är fin, gullig, söt och bäst :)",
   "Du får mig alltid att känna mig trygg",
   "Jag kan alltid vara mig själv med dig",
-  "#1 Huening Kai fan ;-;"
+  "#1 Huening Kai fan ;-;",
+  "Vad gjorde jag för fel..?",
+  "Jag är trött",
+  "Skulle gjort fler men hann inte",
 ];
 
 const newNoteBtn = document.getElementById("new-note-btn");
